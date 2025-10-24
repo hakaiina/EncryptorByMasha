@@ -1,0 +1,181 @@
+﻿<Window x:Class="EncryptorByMasha.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EncryptorByMasha"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="CrimsonCipher"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="700" MinHeight="500"
+        Width="900" Height="600">
+
+    <Grid>
+        <Rectangle>
+            <Rectangle.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#56131B" Offset="0"/>
+                    <GradientStop Color="#71142A" Offset="0.5"/>
+                    <GradientStop Color="#56131B" Offset="1"/>
+                </LinearGradientBrush>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <Border Width="500" Height="400"
+                Background="#56131B"
+                Opacity="0.95"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Center"
+                Padding="30"
+                CornerRadius="18">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="25" Color="#0A1123" ShadowDepth="0"/>
+            </Border.Effect>
+
+            <Grid Cursor="">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Добро пожаловать в CrimsonCipher!"
+                           Grid.Row="0"
+                           FontSize="20"
+                           Foreground="#E3C8AE"
+                           TextWrapping="Wrap"
+                           FontFamily="Century Gothic"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"
+                           TextAlignment="Center"/>
+
+                <Grid Grid.Row="1" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5,0">
+                        <Button Content="Шифр Морзе"
+                                Margin="0,10"
+                                Width="180"
+                                Height="42"
+                                Background="#71142A"
+                                Foreground="#E3C8AE"
+                                FontFamily="Century Gothic"
+                                BorderBrush="#A77F60"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="MorzeButton_Click"
+                                FontSize="14">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                            </Button.Effect>
+                        </Button>
+
+                        <Button Content="Шифр Виженера"
+                                Margin="0,10"
+                                Width="180"
+                                Height="42"
+                                Background="#71142A"
+                                Foreground="#E3C8AE"
+                                FontFamily="Century Gothic"
+                                BorderBrush="#A77F60"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="VigenereButton_Click"
+                                FontSize="14">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                            </Button.Effect>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="5,0">
+                        <Button Content="AES"
+                                Margin="0,10"
+                                Width="180"
+                                Height="42"
+                                Background="#71142A"
+                                Foreground="#E3C8AE"
+                                FontFamily="Century Gothic"
+                                BorderBrush="#A77F60"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="AESButton_Click"
+                                FontSize="14">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                            </Button.Effect>
+                        </Button>
+
+                        <Button Content="XOR-гаммирование"
+                                Margin="0,10"
+                                Width="180"
+                                Height="42"
+                                Background="#71142A"
+                                Foreground="#E3C8AE"
+                                FontFamily="Century Gothic"
+                                BorderBrush="#A77F60"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="MagmaButton_Click"
+                                FontSize="14">
+                            <Button.Effect>
+                                <DropShadowEffect BlurRadius="5" ShadowDepth="1" Opacity="0.3"/>
+                            </Button.Effect>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <StackPanel Grid.Row="2"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Center"
+                            Margin="0,20,0,0">
+                    <TextBlock Text="Выберите способ шифрования"
+                               FontSize="14"
+                               Foreground="#E3C8AE"
+                               TextWrapping="Wrap"
+                               FontFamily="Century Gothic"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+
+                    <TextBlock Text="Выберите алгоритм, чтобы продолжить"
+                               FontSize="12"
+                               Margin="0,5,0,0"
+                               Foreground="#A77F60"
+                               TextWrapping="Wrap"
+                               FontFamily="Century Gothic"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+                </StackPanel>
+
+                <Button Content="?"
+                        Grid.Row="0"
+                        Width="32"
+                        Height="32"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Background="#71142A"
+                        Foreground="#E3C8AE"
+                        FontWeight="Bold"
+                        FontSize="18"
+                        FontFamily="Century Gothic"
+                        BorderBrush="#A77F60"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        ToolTip="Справка"
+                        Click="HelpButton_Click"
+                        Padding="0">
+                    <Button.Effect>
+                        <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.4"/>
+                    </Button.Effect>
+                </Button>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
